@@ -45,8 +45,8 @@ export const Footer: React.FC<FooterProps> = ({ setActiveHotspot }) => {
 
 const footerButtonStyle: React.CSSProperties = {
   background: 'rgba(13, 19, 33, 0.7)',
-  color: '#4db8ff',
-  border: '1px solid #4db8ff',
+  color: '#606a71',
+  border: '1px solid #6f7579',
   borderRadius: '8px',
   padding: '6px 12px',
   cursor: 'pointer',

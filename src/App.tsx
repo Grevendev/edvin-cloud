@@ -1,25 +1,32 @@
-import React, { useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { CloudScene } from './components/CloudScene';
-import { InfoPanel } from './components/InfoPanel';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
+import React, { useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { TornadoScene } from "./TornadoScene";
+import { InfoPanel } from "./InfoPanel";
+import "./App.css";
 
-function App() {
+export const App: React.FC = () => {
   const [activeHotspot, setActiveHotspot] = useState<string | null>(null);
 
-  const closePanel = () => setActiveHotspot(null);
-
   return (
-    <div style={{ height: '100vh', width: '100vw', overflow: 'hidden', backgroundColor: '#000' }}>
-      <Header />
-      <Canvas camera={{ position: [0, 0, 12], fov: 55 }}>
-        <CloudScene setActiveHotspot={setActiveHotspot} />
+    <div className="app">
+      <header className="header">Edvin Lindborg</header>
+
+      <Canvas
+        camera={{ position: [0, 25, 60], fov: 50 }}
+        style={{ background: "#000010" }}
+      >
+        <TornadoScene setActiveHotspot={setActiveHotspot} />
       </Canvas>
-      {activeHotspot && <InfoPanel hotspot={activeHotspot} onClose={closePanel} />}
-      <Footer setActiveHotspot={setActiveHotspot} />
+
+      <InfoPanel hotspot={activeHotspot} />
+
+      <footer className="footer">
+        <button onClick={() => window.scrollTo({ top: 0 })}>Top</button>
+        <button onClick={() => window.scrollTo({ top: 600 })}>Projects</button>
+        <button onClick={() => window.scrollTo({ top: 1200 })}>Contact</button>
+      </footer>
     </div>
   );
-}
+};
 
 export default App;

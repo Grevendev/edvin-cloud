@@ -31,6 +31,6 @@
   "include": [
     "src",
     "src/App.tsx",
-    "UI/INFOPANEL.tsx"
+    "src/ui/InfoPanel.tsx"
   ]
 }

@@ -1,9 +1,8 @@
 html,
-body,
-.app {
+body {
   margin: 0;
   padding: 0;
-  background: #05070d;
+  background: #050505;
   overflow: hidden;
   font-family: system-ui;
 }
@@ -17,8 +16,9 @@ canvas {
   bottom: 40px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(10, 15, 30, 0.95);
+  background: rgba(20, 20, 35, 0.95);
   color: #dfe6ff;
   padding: 20px;
   border-radius: 12px;
+  pointer-events: auto;
 }

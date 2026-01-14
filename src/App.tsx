@@ -1,10 +1,5 @@
-import GameCanvas from './GameCanvas.tsx';
-import './styles.css';
+import MineScene from './scenes/MineScene';
 
 export default function App() {
-  return (
-    <div className="app">
-      <GameCanvas />
-    </div>
-  );
+  return <MineScene />;
 }

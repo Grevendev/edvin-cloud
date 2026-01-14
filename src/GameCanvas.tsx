@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { Player } from './entities/Player';
 import { Door } from './entities/Door';
-import InfoPanel from '../UI/INFOPANEL';
+import InfoPanel from './ui/InfoPanel';
 
 export default function GameCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -1,0 +1,24 @@
+html,
+body,
+.app {
+  margin: 0;
+  padding: 0;
+  background: #05070d;
+  overflow: hidden;
+  font-family: system-ui;
+}
+
+canvas {
+  display: block;
+}
+
+.panel {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 15, 30, 0.95);
+  color: #dfe6ff;
+  padding: 20px;
+  border-radius: 12px;
+}

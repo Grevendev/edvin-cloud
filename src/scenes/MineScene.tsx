@@ -24,16 +24,27 @@ export default function MineScene() {
     let mouse = { x: player.x, y: player.y };
     let depth = 0;
 
+    // damm-partiklar
+    const particles = Array.from({ length: 100 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 3 + 1,
+      speed: Math.random() * 0.3 + 0.1
+    }));
+
+    // mus för spelare
     window.addEventListener('mousemove', e => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
     });
 
+    // scroll = djup
     window.addEventListener('wheel', e => {
       depth += e.deltaY * 0.5;
-      depth = Math.max(0, Math.min(depth, canvas.height * 2)); // begränsa djup
+      depth = Math.max(0, Math.min(depth, canvas.height * 3));
     });
 
+    // klick på dörr
     canvas.addEventListener('click', () => {
       doors.forEach(d => {
         if (d.isNear(player)) setActiveDoor(d);
@@ -41,25 +52,36 @@ export default function MineScene() {
     });
 
     function loop() {
-      ctx.fillStyle = '#050505';
+      // bakgrund
+      ctx.fillStyle = '#07080b';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // draw “background layers” – gruvväggar
+      // gruvväggar / lager
       for (let i = 0; i < 5; i++) {
-        ctx.fillStyle = `rgba(30,30,40,${0.1 + i * 0.1})`;
-        ctx.fillRect(50 * i, depth + 100 * i, canvas.width - 100 * i, 150);
+        const gradient = ctx.createLinearGradient(0, depth + i * 150, 0, depth + i * 150 + 150);
+        gradient.addColorStop(0, `rgba(30,30,40,${0.2 + i * 0.1})`);
+        gradient.addColorStop(1, `rgba(10,10,20,${0.2 + i * 0.1})`);
+        ctx.fillStyle = gradient;
+        ctx.fillRect(50 * i, depth + i * 150, canvas.width - 100 * i, 150);
       }
 
-      ctx.save();
-      ctx.translate(0, -depth);
+      // dammpartiklar
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(200,200,220,0.05)';
+        ctx.arc(p.x, (p.y - depth * 0.1) % canvas.height, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += (Math.random() - 0.5) * 0.2;
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+      });
 
-      // doors
+      // draw doors
       doors.forEach(d => d.draw(ctx));
-      // player
+
+      // update + draw player
       player.update(mouse);
       player.draw(ctx);
-
-      ctx.restore();
 
       requestAnimationFrame(loop);
     }
@@ -70,9 +92,7 @@ export default function MineScene() {
   return (
     <>
       <canvas ref={canvasRef} />
-      {activeDoor && (
-        <InfoPanel door={activeDoor} onClose={() => setActiveDoor(null)} />
-      )}
+      {activeDoor && <InfoPanel door={activeDoor} onClose={() => setActiveDoor(null)} />}
     </>
   );
 }
